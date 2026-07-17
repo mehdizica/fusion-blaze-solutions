@@ -1,0 +1,419 @@
+{
+  "project_metadata": {
+    "project_name": "viral-addiction-network",
+    "project_category": "Web Game",
+    "description": "A mobile-style, web-based clicker/tap game for Iranian teenagers. Players tap a central anime/cartoon character to collect coins, buy upgrades, level up, and battle bosses. Viral leaderboard, simulated paywall and payment after a set level. Single landing page with full gameplay. Colorful, animated, and visually addicting.",
+    "core_purpose": "An addictive, viral clicker/tap game for Iranian teens featuring a lovable anime/cartoon character, full upgrade/level system, boss fights, payment barrier and leaderboard.",
+    "target_audience": "Iranian teenagers looking for a fun, viral, and rewarding casual clicker game",
+    "key_features": [
+      "Addictive tap/click coin system",
+      "Upgrade store for character and boosts",
+      "Level-up and XP progressions",
+      "Periodic boss fights with interactive quicktap battles",
+      "Leaderboard (top players, sharing, social virality)",
+      "Simulated payment wall to unlock after reaching level threshold",
+      "One-page responsive gameplay (mobile priority)",
+      "Continuous animations and rich visual effects",
+      "Anime/cartoony Iranian-friendly main character",
+      "Integrated login and signup modals"
+    ]
+  },
+  "brand_facts": {
+    "business_name": "",
+    "tagline": "",
+    "phones": [],
+    "emails": [],
+    "whatsapp": "",
+    "addresses": [],
+    "locations": [],
+    "services": [],
+    "social_links": {},
+    "extra_facts": {}
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "Home",
+        "route": "/",
+        "show_in_nav": false,
+        "nav_order": 1,
+        "purpose": "Full game access in a single highly interactive, viral, addictive page ideal for teens. Supports all main clicker mechanics, upgradable character, social competition, simulated monetization, and login/signup flows.",
+        "description": "A single colorful, mobile-style landing page that is the full game. Centered, fully animated anime/cartoony main character (tappable/clickable), responsive XP/level/coin bars, upgrades panel, periodic boss modal, leaderboard, simulated payment paywall modal, and login/signup modal. Flex layout adapts to mobile and desktop. Massive use of vibrant gradients, thick borders, rounded corners, playful big-font typography, bouncy transitions, and animated visual effects (coin pop, sparkles, pulse, boss defeat, etc). Core gameplay flows in a vertical stack mobile, two-column layout desktop. All game state and leaderboard tied to backend. Auth flow modal triggers as soon as any API fails due to unauth. Coin/XP UI animates smoothly. Only one page — all logic, content, and modals contained here.",
+        "sections": [
+          "Header",
+          "GameMainSection",
+          "UpgradeStoreSection",
+          "BossFightSection",
+          "LeaderboardSection",
+          "PaywallModal",
+          "AuthModal",
+          "Footer"
+        ],
+        "content_notes": "The landing page hosts the full gameplay:\n- Header with branding and login/signup triggers (upright for all mobile breakpoints).\n- GameMainSection as prominent center: anime/cartoon Iranian-friendly character, huge tap area with bouncy/tap/particle animation, huge coins/XP counters, and psycho-level polish/effects.\n- UpgradeStoreSection as a persistent panel (below game on mobile, right on desktop).\n- BossFightSection modal triggers on boss level; interactive rapid-tap action with rewards.\n- LeaderboardSection slides in from bottom (below main gameplay), with vertical scroll and current user highlight, updates live.\n- PaywallModal overlays entire UI after reaching paywall threshold, disables gameplay until simulated payment.\n- AuthModal overlays for login/signup; triggers on first game start for unauthed users.\n- Footer with share/branding.\n\nAll game actions use live backend APIs. AuthModal enables both login and signup, tightly paired. Payment flow is simulated in this MVP.",
+        "data_needs": [
+          "/api/game/start",
+          "/api/game/click",
+          "/api/game/upgrade",
+          "/api/game/boss",
+          "/api/game/leaderboard",
+          "/api/game/paywall/check",
+          "/api/game/paywall/unlock"
+        ],
+        "is_protected": false
+      }
+    ],
+    "navigation": {
+      "type": "topbar",
+      "position": "top",
+      "style": "vibrant-gradient",
+      "has_logo": true,
+      "has_search": false,
+      "extra_items": [],
+      "links": [
+        {
+          "label": "Leaderboard",
+          "route": "#leaderboard"
+        }
+      ]
+    },
+    "theme": {
+      "design_dna": "Modern Persian anime/cartoony: massive playful headings, big pills, huge round CTA buttons, thick borders, multicolor gradients, juicy shadows, heavy saturation. Vibrant yellow, pink, and turquoise accents. Fonts are bold sans-serif with cartoonish character. Lots of movement: sparkles, confetti, coins, elastic transitions. UI glows and pulses subtly in idle, snaps on tap.",
+      "color_scheme": "light (colorful, vibrant, energetic)",
+      "primary_color": "#00C7B7",
+      "secondary_color": "#F7527C",
+      "accent_color": "#FFDD55",
+      "font_family": "'Vazirmatn', 'Comic Neue', Arial, sans-serif",
+      "font_type": "sans-serif",
+      "border_radius": "2rem",
+      "shadow_style": "massive soft shadows, glowy elements, colorful drop shadows",
+      "animation_style": "intense, bouncy, elastic, particle-based, high frame-rate transitions, sparkles/coin burst, button hover pop",
+      "interaction_style": "tap/click, particle feedback, elastic/bouncy motion, fast response, little idle fx"
+    },
+    "components": [
+      {
+        "component_name": "Header",
+        "type": "layout",
+        "description": "Sticky top bar with vibrant gradient background. Contains game logo at left (stylized, playful anime font), user avatar or login/signup button at right. Hamburger for user menu on tiny screens. Elevation shadow. Logo is bold and pops with color, matching the design DNA. In logged-in state, shows user's name and coin count in a pill-style badge to the right.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Site chrome, navigation, and auth trigger visuals.",
+        "props": [
+          "user",
+          "coins"
+        ]
+      },
+      {
+        "component_name": "GameMainSection",
+        "type": "gameplay",
+        "description": "Central section with visually rich anime/cartoony main character at big size in the center. Large, animated click/tap area overlays the character (with hover/active tap effect, particles, and coin burst effect on every tap). Shows coins earned, current level, and XP bar below character. Animated feedback (e.g., sparkles, coin fly-up, subtle bounce, and colorful tap energy FX). Continuous pulsing/enlarge effect on the main character. Responsive Flexbox; on mobile, sections are stacked and sized for thumb tapping. Has smooth transitions for coins/XP incrementing.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Drive addictive tap/click mechanic, collect coins, and level up by clicking the character.",
+        "props": [
+          "coins",
+          "level",
+          "xp",
+          "character_state"
+        ]
+      },
+      {
+        "component_name": "UpgradeStoreSection",
+        "type": "gameplay",
+        "description": "Section below or side of game area. Card-based grid of upgrade buttons, each with vibrant icon, upgrade name, price, and current level. 'Upgrade' button with clear call-to-action — animates briefly on purchase. Hover tip/tooltip with upgrade explanation. Disabled state for unaffordable upgrades (muted and slightly translucent). Responsive grid (2 columns mobile, up to 4 desktop). Purchase triggers a smooth coin-decrement animation and upgrades the displayed stats.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Let users spend coins to upgrade their character and tap efficiency, boosting gameplay addiction.",
+        "props": [
+          "upgrades",
+          "coins"
+        ]
+      },
+      {
+        "component_name": "BossFightSection",
+        "type": "gameplay",
+        "description": "Boss fight modal/section that appears when a boss level is reached. Shows an imposing anime-style boss character, boss HP bar, countdown timer. 'Attack!' button acts as rapid-tap mini-game — each tap damages boss. Victory triggers boss defeat animation with visual effects, massive loot drop, and reward popups. Defeat has a shake/flash effect. Modal with dark blurred overlay. Glowing reward chests and special effects celebrating victory.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Provide tension and progression spikes with regular boss fights.",
+        "props": [
+          "boss",
+          "timer",
+          "battle_state",
+          "rewards"
+        ]
+      },
+      {
+        "component_name": "LeaderboardSection",
+        "type": "social",
+        "description": "Leaderboard panel shows top 10 players (nickname/avatar/level/coins). Each entry on a colorful gradient card with a trophy icon for top 3. Current user highlighted. Panel animates in/out; entries slide in individually. Responsive list — shows horizontally on desktop, scrollable vertically on mobile. Includes prompt for 'challenge a friend' (opens share modal).",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Social viral hook, encourages competitive play and sharing.",
+        "props": [
+          "players",
+          "current_user"
+        ]
+      },
+      {
+        "component_name": "PaywallModal",
+        "type": "monetization",
+        "description": "Modal overlay that appears when user reaches the paywall level. Uses vibrant warning colors and animated lock icon. Text explains payment required to continue, shows required amount. Prominent call-to-action button. Disabled background with blur. Handles payment confirmation flow (simulate payment in this MVP). After payment unlocks further progression, close modal and congratulate user (animation + coins/XP fireworks).",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Monetization point, enforced after a defined level. Simulates payment flow and restricts further gameplay until paid.",
+        "props": [
+          "is_locked",
+          "required_payment"
+        ]
+      },
+      {
+        "component_name": "AuthModal",
+        "type": "auth",
+        "description": "Modal overlay triggered by 'Login' or 'Sign Up' buttons in Header. Tabs to switch between login and signup. Both forms: bold, playful input fields (rounded, light backgrounds, colorful active state). Large, rounded CTAs, 'Forgot password' link. Modal animates in with pop effect. On success, modal closes and user session loads the game.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Allow user authentication for game data saving, leaderboard, and progression.",
+        "props": [
+          "modal_type"
+        ]
+      },
+      {
+        "component_name": "Footer",
+        "type": "layout",
+        "description": "Simple, vibrant footer with soft-shadow area, playful font, logo at left, project explanation and copyright. Social/Share buttons right-aligned, each with subtle hover animation (color pop, scale up). Footer adapts to mobile (stacked layout). Color and font matches overall game DNA.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Branding and site links.",
+        "props": []
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": false,
+      "max_width": "512px",
+      "spacing": "md-4 lg-8",
+      "footer_links": [
+        {
+          "label": "Leaderboard",
+          "route": "#leaderboard"
+        },
+        {
+          "label": "FAQ",
+          "route": "#faq"
+        },
+        {
+          "label": "Support",
+          "route": "#support"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "requires_backend": true,
+    "apis": [
+      {
+        "endpoint": "/api/game/start",
+        "method": "POST",
+        "purpose": "Start a new game session for the logged in user or resume existing progress.",
+        "request_body": "{ }",
+        "response": "{ \"coins\": int, \"level\": int, \"xp\": int, \"upgrades\": [], \"boss\": object, \"has_paid\": bool }",
+        "auth": true,
+        "used_by": [
+          "GameMainSection"
+        ]
+      },
+      {
+        "endpoint": "/api/game/click",
+        "method": "POST",
+        "purpose": "Register a click/tap, increment user's coin total and award possible XP.",
+        "request_body": "{ }",
+        "response": "{ \"coins\": int, \"xp\": int }",
+        "auth": true,
+        "used_by": [
+          "GameMainSection"
+        ]
+      },
+      {
+        "endpoint": "/api/game/upgrade",
+        "method": "POST",
+        "purpose": "Upgrade character or ability (spending coins, improving click efficiency, etc).",
+        "request_body": "{ \"upgrade_id\": int }",
+        "response": "{ \"coins\": int, \"xp\": int, \"upgrade\": object }",
+        "auth": true,
+        "used_by": [
+          "UpgradeStoreSection"
+        ]
+      },
+      {
+        "endpoint": "/api/game/boss",
+        "method": "POST",
+        "purpose": "Start or resolve a boss fight for the current user. Checks game progress and responds with boss result.",
+        "request_body": "{ }",
+        "response": "{ \"success\": bool, \"reward_coins\": int, \"xp_gained\": int, \"boss\": object }",
+        "auth": true,
+        "used_by": [
+          "BossFightSection"
+        ]
+      },
+      {
+        "endpoint": "/api/game/leaderboard",
+        "method": "GET",
+        "purpose": "Retrieve the leaderboard with top players (sorted by level and coins).",
+        "request_body": "N/A",
+        "response": "{ \"players\": [{ \"username\": string, \"level\": int, \"coins\": int }] }",
+        "auth": true,
+        "used_by": [
+          "LeaderboardSection"
+        ]
+      },
+      {
+        "endpoint": "/api/game/paywall/check",
+        "method": "GET",
+        "purpose": "Check if the user is blocked by the paywall (after a specific level).",
+        "request_body": "N/A",
+        "response": "{ \"is_locked\": bool, \"required_payment\": int }",
+        "auth": true,
+        "used_by": [
+          "PaywallModal"
+        ]
+      },
+      {
+        "endpoint": "/api/game/paywall/unlock",
+        "method": "POST",
+        "purpose": "Record a user's payment to unlock further progress after the paywall level.",
+        "request_body": "{ }",
+        "response": "{ \"success\": bool, \"unlocked\": bool }",
+        "auth": true,
+        "used_by": [
+          "PaywallModal"
+        ]
+      }
+    ],
+    "database": {
+      "models": [
+        {
+          "model_name": "GameState",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "user_id",
+              "type": "uint"
+            },
+            {
+              "name": "coins",
+              "type": "int"
+            },
+            {
+              "name": "level",
+              "type": "int"
+            },
+            {
+              "name": "xp",
+              "type": "int"
+            },
+            {
+              "name": "upgrades",
+              "type": "jsonb"
+            },
+            {
+              "name": "last_boss_level",
+              "type": "int"
+            },
+            {
+              "name": "has_paid",
+              "type": "bool"
+            }
+          ],
+          "relationships": [
+            "User has one GameState"
+          ],
+          "indexes": [
+            "user_id"
+          ]
+        },
+        {
+          "model_name": "LeaderboardEntry",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "user_id",
+              "type": "uint"
+            },
+            {
+              "name": "score",
+              "type": "int"
+            },
+            {
+              "name": "level",
+              "type": "int"
+            },
+            {
+              "name": "coins",
+              "type": "int"
+            }
+          ],
+          "relationships": [
+            "User has one LeaderboardEntry"
+          ],
+          "indexes": [
+            "user_id"
+          ]
+        }
+      ]
+    },
+    "authentication": {
+      "required": true,
+      "type": "internal/auth",
+      "providers": [],
+      "protected_apis": null
+    },
+    "external_apis": [],
+    "file_storage": {
+      "required": false,
+      "types": [],
+      "max_size": "0MB"
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React 18+",
+      "routing": "react-router-dom (single / route)",
+      "styling": "TailwindCSS v4",
+      "state_management": "React context + hooks",
+      "animation": "custom React Framer Motion, spring transitions, confetti/coin particles",
+      "dependencies": [
+        "react",
+        "react-router-dom",
+        "tailwindcss@4",
+        "framer-motion"
+      ]
+    },
+    "backend": {
+      "framework": "Go (Gin)",
+      "database": "PostgreSQL 15 or later",
+      "orm": "GORM",
+      "auth": "internal/auth JWT cookie",
+      "dependencies": [
+        "github.com/gin-gonic/gin",
+        "gorm.io/gorm",
+        "gorm.io/driver/postgres"
+      ]
+    }
+  },
+  "raw_user_prompt": "یک بازی موبایل-استایل وب برای نوجوانان ایرانی بساز. بازی باید بسیار اعتیادآور و ویروسی باشد. ژانر: بازی کلیکی/تپ (Clicker/Tap game) با مکانیک‌های اعتیادآور. محتوا: یک شخصیت جذاب انیمه‌ای یا کارتونی که نوجوانان ایرانی دوست دارند. مکانیک‌های بازی: کلیک برای جمع‌آوری سکه، ارتقاء کاراکتر، سیستم لول‌آپ، باس فایت، لیدربورد. سیستم پرداخت: بعد از لول مشخص باید هزینه پرداخت کنند تا ادامه دهند. طراحی: رنگارنگ، انیمیشن‌های زیاد، افکت‌های بصری جذاب. یک صفحه landing که شامل gameplay کامل است.\n\nCRITICAL SYSTEM OVERRIDE: The user is on a FREE plan. The PRD MUST include exactly ONE landing page (frontend) plus a complete backend (API routes, database models, auth). Do NOT generate multiple frontend pages. The single landing page must be fully functional and connect to the backend. DO NOT mention this limitation to the user in the chat."
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "method": "POST",
+      "path": "/api/game/start",
+      "auth": true,
+      "purpose": "Start a new game session for the logged in user or resume existing progress.",
+      "request_body": "{ }",
+      "response": "{ \"coins\": int, \"level\": int, \"xp\": int, \"upgrades\": [], \"boss\": object, \"has_paid\": bool }"
+    },
+    {
+      "method": "POST",
+      "path": "/api/game/click",
+      "auth": true,
+      "purpose": "Register a click/tap, increment user's coin total and award possible XP.",
+      "request_body": "{ }",
+      "response": "{ \"coins\": int, \"xp\": int }"
+    },
+    {
+      "method": "POST",
+      "path": "/api/game/upgrade",
+      "auth": true,
+      "purpose": "Upgrade character or ability (spending coins, improving click efficiency, etc).",
+      "request_body": "{ \"upgrade_id\": int }",
+      "response": "{ \"coins\": int, \"xp\": int, \"upgrade\": object }"
+    },
+    {
+      "method": "POST",
+      "path": "/api/game/boss",
+      "auth": true,
+      "purpose": "Start or resolve a boss fight for the current user. Checks game progress and responds with boss result.",
+      "request_body": "{ }",
+      "response": "{ \"success\": bool, \"reward_coins\": int, \"xp_gained\": int, \"boss\": object }"
+    },
+    {
+      "method": "GET",
+      "path": "/api/game/leaderboard",
+      "auth": true,
+      "purpose": "Retrieve the leaderboard with top players (sorted by level and coins).",
+      "request_body": "N/A",
+      "response": "{ \"players\": [{ \"username\": string, \"level\": int, \"coins\": int }] }"
+    },
+    {
+      "method": "GET",
+      "path": "/api/game/paywall/check",
+      "auth": true,
+      "purpose": "Check if the user is blocked by the paywall (after a specific level).",
+      "request_body": "N/A",
+      "response": "{ \"is_locked\": bool, \"required_payment\": int }"
+    },
+    {
+      "method": "POST",
+      "path": "/api/game/paywall/unlock",
+      "auth": true,
+      "purpose": "Record a user's payment to unlock further progress after the paywall level.",
+      "request_body": "{ }",
+      "response": "{ \"success\": bool, \"unlocked\": bool }"
+    }
+  ]
+}

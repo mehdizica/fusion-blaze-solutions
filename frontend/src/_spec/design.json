@@ -1,0 +1,199 @@
+{
+  "aesthetic": "revolut-inspired",
+  "layout_archetype": "bento",
+  "design_reference": "revolut",
+  "fonts": {
+    "display": {
+      "family": "Aeonik Pro",
+      "weights": [
+        600,
+        700,
+        800
+      ]
+    },
+    "body": {
+      "family": "Inter",
+      "weights": [
+        400,
+        500,
+        600
+      ]
+    }
+  },
+  "tokens": {
+    "colors": {
+      "accent": "#376cd5",
+      "border": "#191c1f",
+      "primary": "#494fdf",
+      "scheme": "light",
+      "secondary": "#3a40c4",
+      "text": "#191c1f",
+      "textSecondary": "#1f2226"
+    },
+    "typography": {
+      "bodyFont": "Inter",
+      "displayFont": "Aeonik Pro",
+      "fontFamily": "'Vazirmatn', 'Comic Neue', Arial, sans-serif",
+      "fontType": "sans-serif"
+    },
+    "radii": {
+      "default": "2rem",
+      "full": "9999px",
+      "lg": "1rem",
+      "sm": "0.25rem"
+    },
+    "shadows": {
+      "default": "massive soft shadows, glowy elements, colorful drop shadows",
+      "lg": "0 8px 24px rgba(0,0,0,0.2)",
+      "md": "0 4px 12px rgba(0,0,0,0.15)",
+      "sm": "0 1px 3px rgba(0,0,0,0.1)"
+    },
+    "spacing": {
+      "2xl": "6rem",
+      "lg": "2rem",
+      "md": "1rem",
+      "sm": "0.5rem",
+      "xl": "4rem",
+      "xs": "0.25rem"
+    }
+  },
+  "shared_components": [
+    {
+      "name": "Header",
+      "path": "src/components/Header.jsx",
+      "purpose": "Site chrome, navigation, and auth trigger visuals.",
+      "props": [
+        "user",
+        "coins"
+      ]
+    },
+    {
+      "name": "GameMainSection",
+      "path": "src/components/GameMainSection.jsx",
+      "purpose": "Drive addictive tap/click mechanic, collect coins, and level up by clicking the character.",
+      "props": [
+        "coins",
+        "level",
+        "xp",
+        "character_state"
+      ]
+    },
+    {
+      "name": "UpgradeStoreSection",
+      "path": "src/components/UpgradeStoreSection.jsx",
+      "purpose": "Let users spend coins to upgrade their character and tap efficiency, boosting gameplay addiction.",
+      "props": [
+        "upgrades",
+        "coins"
+      ]
+    },
+    {
+      "name": "BossFightSection",
+      "path": "src/components/BossFightSection.jsx",
+      "purpose": "Provide tension and progression spikes with regular boss fights.",
+      "props": [
+        "boss",
+        "timer",
+        "battle_state",
+        "rewards"
+      ]
+    },
+    {
+      "name": "LeaderboardSection",
+      "path": "src/components/LeaderboardSection.jsx",
+      "purpose": "Social viral hook, encourages competitive play and sharing.",
+      "props": [
+        "players",
+        "current_user"
+      ]
+    },
+    {
+      "name": "PaywallModal",
+      "path": "src/components/PaywallModal.jsx",
+      "purpose": "Monetization point, enforced after a defined level. Simulates payment flow and restricts further gameplay until paid.",
+      "props": [
+        "is_locked",
+        "required_payment"
+      ]
+    },
+    {
+      "name": "AuthModal",
+      "path": "src/components/AuthModal.jsx",
+      "purpose": "Allow user authentication for game data saving, leaderboard, and progression.",
+      "props": [
+        "modal_type"
+      ]
+    },
+    {
+      "name": "Footer",
+      "path": "src/components/Footer.jsx",
+      "purpose": "Branding and site links.",
+      "props": []
+    }
+  ],
+  "pages": [
+    {
+      "name": "Home",
+      "route": "/",
+      "file": "src/pages/Home.jsx",
+      "uses": [
+        "Header",
+        "GameMainSection",
+        "UpgradeStoreSection",
+        "BossFightSection",
+        "LeaderboardSection",
+        "PaywallModal",
+        "AuthModal",
+        "Footer"
+      ],
+      "layout_plan": [
+        {
+          "section": "hero",
+          "composition": "Asymmetric hero: oversized headline top-left with a primary CTA; a live metric/stat tile anchored bottom-right. Not centered."
+        },
+        {
+          "section": "bento-grid",
+          "composition": "Modular grid of UNEQUAL tiles — one large feature tile spanning 2 columns/rows, plus smaller tiles (a stat, a short quote, an image, a mini-feature). Varied sizes, never a uniform 3-up."
+        },
+        {
+          "section": "showcase",
+          "composition": "Wide product/feature band: large mockup or visual on a tinted surface, supporting copy beside it."
+        },
+        {
+          "section": "proof",
+          "composition": "Single full-width row: logo strip or 3–4 large stat numerals with small labels."
+        },
+        {
+          "section": "cta",
+          "composition": "Full-width CTA band, left-aligned headline + button on a brand-tinted surface."
+        }
+      ]
+    }
+  ],
+  "nav_links": [
+    {
+      "label": "Leaderboard",
+      "route": "#leaderboard"
+    }
+  ],
+  "footer_links": [
+    {
+      "label": "Leaderboard",
+      "route": "#leaderboard"
+    },
+    {
+      "label": "FAQ",
+      "route": "#faq"
+    },
+    {
+      "label": "Support",
+      "route": "#support"
+    }
+  ],
+  "primary_cta": {
+    "label": "Get Started",
+    "target_route": "#auth-modal"
+  },
+  "auth_pattern": "modal",
+  "notes": "TYPOGRAPHY (from the revolut design system — use these EXACT family stacks as the CSS font-family; apply via inline style fontFamily or a Tailwind arbitrary value): display \"Aeonik Pro\" for headings/hero, body \"Inter\" for body/labels. Load these Google Fonts via \u003clink\u003e in index.html: Inter.\n\nDesign DNA: Modern Persian anime/cartoony: massive playful headings, big pills, huge round CTA buttons, thick borders, multicolor gradients, juicy shadows, heavy saturation. Vibrant yellow, pink, and turquoise accents. Fonts are bold sans-serif with cartoonish character. Lots of movement: sparkles, confetti, coins, elastic transitions. UI glows and pulses subtly in idle, snaps on tap.. Animation: intense, bouncy, elastic, particle-based, high frame-rate transitions, sparkles/coin burst, button hover pop. Interaction: tap/click, particle feedback, elastic/bouncy motion, fast response, little idle fx. Color scheme: light (colorful, vibrant, energetic).\n\nLAYOUT ARCHETYPE: bento — build each page from its layout_plan; do NOT collapse into a centered hero followed by a uniform 3-card grid and footer. A card grid, if used, is at most ONE section among differently-composed sections.\n\nREFERENCE DESIGN SYSTEM: revolut — this is THIS project's design system. USE its palette (tokens.colors above are taken from it) and its font stacks. DISTILL its component treatments (buttons, cards, nav), type scale + tracking, spacing rhythm, and depth/shadow system, and match its level of polish. Do NOT fall back to generic defaults (raw Tailwind gray text, #3B82F6 blue, system fonts) or invent an unrelated purple/dark theme. Brief follows:\n\n---\nversion: alpha\nname: Revolut-design-analysis\ndescription: |\n  Revolut's marketing surfaces pair a stark black canvas with the brand's\n  cobalt-violet (`#494fdf`) and a wide accent palette of deep, fully-saturated\n  product colours — teal, light-blue, deep pink, light-green, warning orange.\n  The system reads as fintech-meets-product-brochure: oversized 80px–136px\n  Aeonik Pro display headlines, generous whitespace, photography-led hero\n  bands, and full-width product mockups (cards, phones, terminals) shown as\n  hero objects inside near-black sections. Most surfaces are either black or\n  off-white; pill-shaped buttons and rounded-12/20px content cards carry the\n  consumer-financial-app feel without crossing into playful territory.\n\ncolors:\n  primary: \"#494fdf\"\n  primary-bright: \"#4f55f1\"\n  primary-deep: \"#3a40c4\"\n  on-primary: \"#ffffff\"\n  ink: \"#191c1f\"\n  body: \"#1f2226\"\n  charcoal: \"#3a3d40\"\n  mute: \"#505a63\"\n  ash: \"#5c5e60\"\n  stone: \"#8d969e\"\n  faint: \"#c9c9cd\"\n  on-dark: \"#ffffff\"\n  on-dark-mute: \"rgba(255,255,255,0.72)\"\n  canvas-light: \"#ffffff\"\n  canvas-dark: \"#000000\"\n  surface-soft: \"#f4f4f4\"\n  surface-card: \"#ffffff\"\n  surface-deep: \"#0a0a0a\"\n  surface-elevated: \"#16181a\"\n  hairline-light: \"#e2e2e7\"\n  hairline-dark: \"rgba(255,255,255,0.12)\"\n  hairline-strong: \"#191c1f\"\n  divider-soft: \"rgba(255,255,255,0.06)\"\n  accent-teal: \"#00a87e\"\n  accent-blue-link: \"#376cd5\"\n  accent-light-blue: \"#007bc2\"\n  accent-light-green: \"#428619\"\n  accent-green-text: \"#006400\"\n  accent-yellow: \"#b09000\"\n  accent-warning: \"#ec7e00\"\n  accent-pink: \"#e61e49\"\n  accent-danger: \"#e23b4a\"\n  accent-deep-red: \"#8b0000\"\n  accent-brown: \"#936d62\"\n  link: \"#376cd5\"\n\ntypography:\n  display-xxl:\n    fontFamily: Aeonik Pro\n    fontSize: 136px\n    fontWeight: 500\n    lineHeight: 1.0\n    letterSpacing: -2.72px\n  display-xl:\n    fontFamily: Aeonik Pro\n    fontSize: 80px\n    fontWeight: 500\n    lineHeight: 1.0\n    letterSpacing: -0.8px\n  display-lg:\n    fontFamily: Aeonik Pro\n    fontSize: 48px\n    fontWeight: 500\n    lineHeight: 1.21\n    letterSpacing: -0.48px\n  display-md:\n    fontFamily: Aeonik Pro\n    fontSize: 40px\n    fontWeight: 500\n    lineHeight: 1.2\n    letterSpacing: -0.4px\n  heading-lg:\n    fontFamily: Aeonik Pro\n    fontSize: 32px\n    fontWeight: 500\n    lineHeight: 1.19\n    letterSpacing: -0.32px\n  heading-md:\n    fontFamily: Aeonik Pro\n    fontSize: 24px\n    fontWeight: 500\n    lineHeight: 1.33\n    letterSpacing: 0\n  heading-sm:\n    fontFamily: Aeonik Pro\n    fontSize: 20px\n    fontWeight: 500\n    lineHeight: 1.4\n    letterSpacing: 0\n  body-lg:\n    fontFamily: Inter\n    fontSize: 18px\n    fontWeight: 400\n    lineHeight: 1.56\n    letterSpacing: -0.09px\n  body-md:\n    fontFamily: Inter\n    fontSize: 16px\n    fontWeight: 400\n    lineHeight: 1.5\n    letterSpacing: 0.24px\n  body-md-bold:\n    fontFamily: Inter\n    fontSize: 16px\n    fontWeight: 600\n    lineHeight: 1.5\n    letterSpacing: 0.16px\n  body-sm:\n    fontFamily: Inter\n    fontSize: 14px\n    fontWeight: 400\n    lineHeight: 1.43\n  button-lg:\n    fontFamily: Aeonik Pro\n    fontSize: 20px\n    fontWeight: 500\n    lineHeight: 1.4\n  button-md:\n    fontFamily: Inter\n    fontSize: 16px\n    fontWeight: 600\n    lineHeight: 1.5\n    letterSpacing: 0.24px\n  button-sm:\n    fontFamily: Inter\n    fontSize: 14px\n    fontWeight: 600\n    lineHeight: 1.43\n  caption:\n    fontFamily: Inter\n    fontSize: 13px\n    fontWeight: 400\n    lineHeight: 1.4\n  link-emph:\n    fontFamily: Inter\n    fontSize: 16px\n    fontWeight: 700\n    lineHeight: 1.5\n    letterSpacing: 0.24px\n\nrounded:\n  none: 0px\n  sm: 8px\n  md: 12px\n  lg: 20px\n  xl: 28px\n  full: 9999px\n\nspacing:\n  xxs: 4px\n  xs: 6px\n  sm: 8px\n  md: 14px\n  lg: 16px\n  xl: 24px\n  xxl: 32px\n  xxxl: 48px\n  block: 80px\n  section: 88px\n  band: 120px\n\ncomponents:\n  button-primary:\n    backgroundColor: \"{colors.canvas-light}\"\n    textColor: \"{colors.canvas-dark}\"\n    typography: \"{typography.button-md}\"\n    rounded: \"{rounded.full}\"\n    padding: 14px 28px\n    height: 48px\n  button-primary-pressed:\n    backgroundColor: \"{colors.faint}\"\n    textColor: \"{colors.canvas-dark}\"\n    typography: \"{typography.button-md}\"\n    rounded: \"{rounded.full}\"\n  button-dark:\n    backgroundColor: \"{colors.canvas-dark}\"\n    textColor: \"{colors.on-dark}\"\n    typography: \"{typography.button-md}\"\n    rounded: \"{rounded.full}\"\n    padding: 14px 28px\n    height: 48px\n  button-soft:\n    backgroundColor: \"{colors.surface-soft}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.button-md}\"\n    rounded: \"{rounded.full}\"\n    padding: 14px 28px\n    height: 48px\n  button-outline-light:\n    backgroundColor: \"{colors.canvas-light}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.button-md}\"\n    rounded: \"{rounded.full}\"\n    padding: 13px 27px\n    height: 48px\n  button-outline-dark:\n    backgroundColor: \"{colors.canvas-dark}\"\n    textColor: \"{colors.on-dark}\"\n    typography: \"{typography.button-md}\"\n    rounded: \"{rounded.full}\"\n    padding: 13px 27px\n    height: 48px\n  button-pill-sm:\n    backgroundColor: \"{colors.surface-soft}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.button-sm}\"\n    rounded: \"{rounded.full}\"\n    padding: 8px 16px\n    height: 36px\n  text-input:\n    backgroundColor: \"{colors.canvas-light}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body-md}\"\n    rounded: \"{rounded.md}\"\n    padding: 14px 16px\n    height: 56px\n  hero-band-dark:\n    backgroundColor: \"{colors.canvas-dark}\"\n    textColor: \"{colors.on-dark}\"\n    typography: \"{typography.display-xxl}\"\n    rounded: \"{rounded.none}\"\n    padding: 88px 24px\n  hero-band-photo:\n    backgroundColor: \"{colors.canvas-dark}\"\n    textColor: \"{colors.on-dark}\"\n    typography: \"{typography.display-xl}\"\n    rounded: \"{rounded.none}\"\n    padding: 0\n  feature-card-light:\n    backgroundColor: \"{colors.canvas-light}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body-md}\"\n    rounded: \"{rounded.lg}\"\n    padding: 32px\n  feature-card-dark:\n    backgroundColor: \"{colors.surface-elevated}\"\n    textColor: \"{colors.on-dark}\"\n    typography: \"{typography.body-md}\"\n    rounded: \"{rounded.lg}\"\n    padding: 32px\n  plan-card:\n    backgroundColor: \"{colors.surface-elevated}\"\n    textColor: \"{colors.on-dark}\"\n    typography: \"{typography.body-md}\"\n    rounded: \"{rounded.lg}\"\n    padding: 32px\n  plan-card-featured:\n    backgroundColor: \"{colors.primary}\"\n    textColor: \"{colors.on-primary}\"\n    typography: \"{typography.body-md}\"\n    rounded: \"{rounded.lg}\"\n    padding: 32px\n  product-mockup:\n    backgroundColor: \"{colors.canvas-dark}\"\n    textColor: \"{colors.on-dark}\"\n    rounded: \"{rounded.xl}\"\n    padding: 48px\n  download-tile:\n    backgroundColor: \"{colors.surface-soft}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body-sm}\"\n    rounded: \"{rounded.md}\"\n    padding: 12px 20px\n    height: 56px\n  badge-tag:\n    backgroundColor: \"{colors.surface-soft}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.caption}\"\n    rounded: \"{rounded.\n…(brief truncated)\n"
+}
